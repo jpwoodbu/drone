@@ -5,10 +5,16 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+val playKeystoreProperties = Properties()
+val playKeystorePropertiesFile = rootProject.file("key.properties")
+if (playKeystorePropertiesFile.exists()) {
+    playKeystorePropertiesFile.inputStream().use { playKeystoreProperties.load(it) }
+}
+
+val githubKeystoreProperties = Properties()
+val githubKeystorePropertiesFile = rootProject.file("github-key.properties")
+if (githubKeystorePropertiesFile.exists()) {
+    githubKeystorePropertiesFile.inputStream().use { githubKeystoreProperties.load(it) }
 }
 
 android {
@@ -30,12 +36,21 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
-            create("release") {
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
-                storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
-                storePassword = keystoreProperties.getProperty("storePassword")
+        if (playKeystorePropertiesFile.exists()) {
+            create("play") {
+                keyAlias = playKeystoreProperties.getProperty("keyAlias")
+                keyPassword = playKeystoreProperties.getProperty("keyPassword")
+                storeFile = playKeystoreProperties.getProperty("storeFile")?.let { file(it) }
+                storePassword = playKeystoreProperties.getProperty("storePassword")
+            }
+        }
+
+        if (githubKeystorePropertiesFile.exists()) {
+            create("github") {
+                keyAlias = githubKeystoreProperties.getProperty("keyAlias")
+                keyPassword = githubKeystoreProperties.getProperty("keyPassword")
+                storeFile = githubKeystoreProperties.getProperty("storeFile")?.let { file(it) }
+                storePassword = githubKeystoreProperties.getProperty("storePassword")
             }
         }
     }
@@ -48,9 +63,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
-            }
+            signingConfigs.findByName("play")?.let { signingConfig = it }
+        }
+        create("githubRelease") {
+            initWith(getByName("release"))
+            matchingFallbacks += listOf("release")
+            signingConfigs.findByName("github")?.let { signingConfig = it }
         }
     }
     compileOptions {
