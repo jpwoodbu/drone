@@ -1,1 +1,7 @@
-Live video and flight telemetry viewer for the Drone Bridge app (available on Google Play)
+Live video and flight telemetry viewer for the Drone Bridge companion app.
+
+The Drone Bridge Android app is available at github.com/jpwoodbu/drone.
+
+*** DISCLAIMER ***
+
+Drone Mirror and Drone Bridge are part of an independent open-source project and are neither affiliated with, authorized, sponsored, endorsed, nor supported by SZ DJI Technology Co., Ltd., Meta Platforms, Inc., or any of their affiliates. All trademarks are the property of their respective owners.
