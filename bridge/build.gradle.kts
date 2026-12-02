@@ -29,8 +29,8 @@ android {
         applicationId = "one.woodbury.drone.bridge"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2026112701
-        versionName = "1.0.0"
+        versionCode = 2026120201
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
