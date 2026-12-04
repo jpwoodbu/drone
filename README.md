@@ -7,7 +7,7 @@
 </details>
 
 > [!NOTE]
-> Drone Mirror is available on the
+> **Drone Mirror** is available on the
 > [Meta Horizon Store](https://www.meta.com/experiences/drone-mirror/1442137415644138/).
 
 > [!NOTE]
