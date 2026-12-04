@@ -23,8 +23,8 @@ android {
         applicationId = "one.woodbury.drone.mirror"
         minSdk = 29
         targetSdk = 36
-        versionCode = 2026110901
-        versionName = "0.1"
+        versionCode = 2026120401
+        versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
