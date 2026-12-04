@@ -1,17 +1,19 @@
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D"><img src="docs/badges/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
 <details>
-  <summary>Obtainium QR Code for Drone Bridge</summary>
+  <summary>Obtainium QR Code for <b>Drone Bridge</b></summary>
   <br>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D"><img src="docs/badges/obtainium_qr.png" alt="Scan QR code for Obtainium"></a>
 </details>
 
+<!-- prettier-ignore -->
 > [!NOTE]
 > **Drone Mirror** is available on the
 > [Meta Horizon Store](https://www.meta.com/experiences/drone-mirror/1442137415644138/).
 
+<!-- prettier-ignore -->
 > [!NOTE]
-> Drone Bridge is not likely to be available on Google Play. It can be
+> **Drone Bridge** is not likely to be available on Google Play. It can be
 > downloaded through Obtainium and I'm looking into setting it up with F-Droid
 > as well.
 
