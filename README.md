@@ -1,7 +1,7 @@
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D"><img src="docs/badges/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
 <details>
-  <summary>Obtainium QR Code for Drone Mirror</summary>
+  <summary>Obtainium QR Code for Drone Bridge</summary>
   <br>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D"><img src="docs/badges/obtainium_qr.png" alt="Scan QR code for Obtainium"></a>
 </details>
