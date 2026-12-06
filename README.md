@@ -1,40 +1,33 @@
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D"><img src="docs/badges/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
+# Drone Bridge & Drone Mirror
 
-<details>
-  <summary>Obtainium QR Code for <b>Drone Bridge</b></summary>
-  <br>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D"><img src="docs/badges/obtainium_qr.png" alt="Scan QR code for Obtainium"></a>
-</details>
+<!-- markdownlint-disable MD033 -->
+
+|                                                             | Application  | Description                                                                                 | Download                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Bridge](bridge/src/main/res/mipmap-xhdpi/ic_launcher.png) | Drone Bridge | Runs on an Android phone in your pocket. Connects to the DJI remote via USB.                | [![Get it on Obtainium](docs/badges/badge_obtainium.png)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D)<br><details><summary>QR Code</summary><br><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22one.woodbury.drone.bridge%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fjpwoodbu%2Fdrone%22%2C%22author%22%3A%22jpwoodbu%22%2C%22name%22%3A%22Drone%20Bridge%22%7D"><img src="docs/badges/obtainium_qr.png" alt="Scan QR code for Obtainium"></a></details> |
+| ![Mirror](mirror/src/main/res/mipmap-xhdpi/ic_launcher.png) | Drone Mirror | Runs on a Meta VR headset. Gets video and flight telemetry from **Drone Bridge** via Wi-Fi. | [Meta Horizon Store](https://www.meta.com/experiences/drone-mirror/1442137415644138/)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+<!-- markdownlint-enable MD033 -->
+
+**Two** applications for viewing the video feed and flight telemetry from the
+DJI Mavic Air _(and possibly
+[additional DJI drone models](#dji-product-compatibility))_ using a VR headset.
 
 <!-- prettier-ignore -->
-> [!NOTE]
-> **Drone Mirror** is available on the
-> [Meta Horizon Store](https://www.meta.com/experiences/drone-mirror/1442137415644138/).
+> [!IMPORTANT]
+> Flight control is 100% managed by the DJI remote controller.
 
-<!-- prettier-ignore -->
-> [!NOTE]
-> **Drone Bridge** is not likely to be available on Google Play. It can be
-> downloaded through Obtainium and I'm looking into setting it up with F-Droid
-> as well.
-
-# Drone: Mavic Air USB Bridge & Mirror
-
-![Bridge](bridge/src/main/res/mipmap-xhdpi/ic_launcher.png)
-![Mirror](mirror/src/main/res/mipmap-xhdpi/ic_launcher.png)
-
-A multi-module Android project (i.e. two applications) for operating the DJI
-Mavic Air (possibly other DJI models too) using a VR headset for viewing the
-camera feed and telemetry, and the handheld DJI controller for flight control.
 These apps do not use the official DJI Mobile SDK, they do not require any cloud
-accounts or internet connectivity and they do not collect any data.
+accounts or internet connectivity, and they do not collect any data.
 
-The reason there are two applications is because the Meta Quest headsets (my
-target VR device) do not support connecting directly to the handheld DJI
-controller. The **bridge** app is meant to run on a phone connected to the DJI
-controller via USB. It collects the video feed and telemetry data and relays it
-via Wi-Fi to the **mirror** app, which is meant to run on a Meta Quest VR
-headset. The **bridge** app can run in the background and works with your phone
-screen turned off and your phone in your pocket.
+## Why Two Apps?
+
+The Meta Quest headsets (my target VR device) do not support connecting directly
+to the handheld DJI controller. The **bridge** app is meant to run on a phone
+connected to the DJI controller via USB. It collects the video feed and
+telemetry data and relays it via Wi-Fi to the **mirror** app, which is meant to
+run on a Meta Quest VR headset. The **bridge** app can run in the background and
+works with your phone screen turned off and your phone in your pocket.
 
 This project is meant to solve these problems:
 
@@ -44,58 +37,18 @@ This project is meant to solve these problems:
 - Phone screens are difficult to see in bright sunlight.
 
 The **mirror** app is a standard flat 2D Android app. It could technically run
-on Android devices other than a VR headset. There's not any clear value in
-making it a VR immersive app since the video feed from the Mavic Air is not
-stereoscopic and it's helpful to use the passthrough feature on Meta Quest
-headsets to see your surroundings, including the drone itself, while having the
-**mirror** app only occupy a small portion of your field of view.
-
-## Architecture
-
-The project is structured into three Gradle modules:
-
-```text
-drone/
-├── core/     # Protocol library (:core)
-├── bridge/   # USB AOA host and UDP network bridge (:bridge)
-└── mirror/   # Telemetry and video viewer (:mirror)
-```
-
-1. **`:core`**:
-   - Implements DUML v1 (DJI Universal Markup Language) packet framing, parsing,
-     validation, and serialization.
-   - Demultiplexes DJI's Android Open Accessory (AOA) envelope into DUML
-     telemetry and H.264 video streams.
-   - Implements the UDP packetization and discovery protocol over port `5600`.
-
-2. **`:bridge`**:
-   - Runs on the Android device connected to the `S01A` remote controller via
-     USB.
-   - Uses Android's `UsbManager` AOA 2.0 interface to stream control packets and
-     incoming video.
-   - Advertises the bridge service on the local network via mDNS
-     (`_drone-bridge._udp.`).
-   - Actively polls the aircraft BMS (Battery Management System) at 1 Hz for
-     state-of-charge percentage.
-   - Runs an Android foreground service (`BridgeForegroundService`) with CPU and
-     Wi-Fi locks to maintain low-latency streaming even when the phone screen is
-     turned off.
-
-3. **`:mirror`**:
-   - Runs on another Android device (e.g. Meta Quest VR headset).
-   - Discovers the bridge automatically over the local Wi-Fi via mDNS and
-     transmits 1 Hz keepalive heartbeats to port `5600`.
-   - Decodes H.264 video using hardware `MediaCodec` and displays it onto a
-     Compose/Surface texture.
-   - Renders live drone telemetry (e.g. battery state, altitude/attitude, GPS
-     visibility state, etc.)
+on Android devices other than a VR headset. There is no clear value in making it
+a VR immersive app since the video feed from the Mavic Air is not stereoscopic
+and it's helpful to use the passthrough feature on Meta Quest headsets to see
+your surroundings, including the drone itself, while having the **mirror** app
+only occupy a small portion of your field of view.
 
 ## DJI Product Compatibility
 
-**Important:** This project was originally developed, tested, and verified by
-the author using the original **DJI Mavic Air (`WM230`)** and its **`S01A`
-remote controller**. Other models have not been officially tested by the author,
-but community members have reported success with additional models (see
+This project was originally developed, tested, and verified by the author using
+the original **DJI Mavic Air (`WM230`)** and its **`S01A` remote controller**.
+Other models have not been officially tested by the author, but community
+members have reported success with additional models (see
 [User Reports](#user-reports) below). The information below outlines reported
 compatibility as well as potential compatibility or incompatibility based on
 publicly documented protocol characteristics shared across DJI's product lineup.
@@ -165,32 +118,10 @@ The `:bridge` app is not expected to be compatible with:
   they utilize a proprietary USB bulk streaming protocol rather than the
   standard AOA accessory mode.
 
-## Building and Testing
+## Development
 
-### Prerequisites
-
-- Android Studio Ladybug or newer.
-- JDK 17 (or bundled Android Studio JBR).
-- Android SDK with platform API 34+ (compile SDK 37).
-
-### Build Commands
-
-Run all unit tests and static analysis:
-
-```bash
-./gradlew check
-```
-
-Assemble debug APKs:
-
-```bash
-./gradlew assembleDebug
-```
-
-Generated APKs:
-
-- Bridge App: `bridge/build/outputs/apk/debug/bridge-debug.apk`
-- Mirror App: `mirror/build/outputs/apk/debug/mirror-debug.apk`
+For the project architecture, build instructions, and testing, see
+[Development Guide](docs/development.md).
 
 ## Disclaimers & Legal Notices
 
